@@ -292,3 +292,14 @@ addLabels(`
 Сначала новые|Newest first|Əvvəlcə yenilər
 `);
 addLabels(`Скачать APK для Android|Download Android APK|Android APK-nı endir`);
+addLabels(`
+Дневник благодарностей|Gratitude journal|Şükür gündəliyi
+Запишите, за что вы благодарны Богу|Write down what you thank God for|Allaha nəyə görə şükür etdiyinizi yazın
+Запишите, за что вы благодарны Богу сегодня.|Write down what you thank God for today.|Bu gün Allaha nəyə görə şükür etdiyinizi yazın.
+Личный дневник · друзья не видят эти записи|Private journal · your friends cannot see these entries|Şəxsi gündəlik · bu qeydləri dostlar görmür
+＋ Записать благодарность|＋ Add a gratitude entry|＋ Şükür qeydi əlavə et
+Начните с одной благодарности. Даже небольшой.|Start with one thing you’re grateful for, however small.|Kiçik olsa da, şükür etdiyiniz bir şeylə başlayın.
+Редактирование благодарности|Edit gratitude entry|Şükür qeydini redaktə et
+Название (необязательно)|Title (optional)|Başlıq (istəyə bağlı)
+За что вы благодарны Богу?|What do you thank God for?|Allaha nəyə görə şükür edirsiniz?
+`);
