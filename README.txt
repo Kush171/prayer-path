@@ -13,7 +13,7 @@ GOOGLE AUTH
 Вход через Google настроен в проекте Supabase. В веб-версии используется переход через Supabase OAuth, в APK — внешний браузер с возвратом по prayerpath://auth. OAuth Client Secret хранится только в Supabase, в исходном коде его нет. Проверьте вход на устройстве после установки новой сборки.
 
 SUPABASE
-Миграции migration-0.6.1.sql и migration-1.2.0.sql выполнены в проекте bepiawtbhzpmdslboduo. При развертывании другого проекта применяйте их последовательно. В исходниках находится только публичный publishable key, секретный service_role key не использовать.
+Миграции migration-0.6.1.sql и migration-1.1.0.sql выполнены в проекте bepiawtbhzpmdslboduo. При развертывании другого проекта применяйте их последовательно. В исходниках находится только публичный publishable key, секретный service_role key не использовать.
 
 СБОРКА APK
 Исходники: android/. Автоматическая сборка: .github/workflows/android.yml. APK из Actions — debug сборка, её подпись не подходит для публикации в Google Play. Для распространения в магазине нужен отдельный release keystore и выпуск подписанной сборки.
