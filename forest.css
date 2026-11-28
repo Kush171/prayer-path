@@ -50,3 +50,15 @@ header{padding-inline:max(18px,calc((100% - 1200px)/2))}
 #friendFeed .friend-answer{margin-top:3px;padding:6px 9px;border-radius:0 8px 8px 0}
 @media(min-width:760px) and (max-width:899px),(min-width:1150px){#friendFeed:has(.friend-prayer:nth-child(2)){grid-template-columns:repeat(2,minmax(0,1fr))}}
 .support-compose{padding:clamp(15px,4vw,24px);border-radius:19px}.support-compose h2{margin-bottom:4px}.support-hint{font-size:14px;color:var(--muted);margin:0 0 13px}.support-screen textarea{display:block;box-sizing:border-box;width:100%;height:140px;min-height:140px;max-height:140px;resize:none;overflow-y:auto}.support-screen :is(input,textarea)::placeholder{color:var(--muted);opacity:.85}.support-submit{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}.support-submit small{font-variant-numeric:tabular-nums}.support-screen form [role=status]:empty{display:none}
+/* Blend the illustration into the page rather than exposing its rectangular edge. */
+@media(min-width:900px){
+ body.dark[data-palette=forest][data-art=canopy]::before{
+  mask-image:linear-gradient(to right,transparent calc(100% - 850px),#000 calc(100% - 490px));
+ }
+ body:not(.dark)[data-art=garden]::before{
+  mask-image:linear-gradient(to right,transparent calc(100% - 840px),#000 calc(100% - 500px));
+ }
+ body.dark[data-art=twilight]::before{
+  mask-image:linear-gradient(to right,transparent calc(100% - min(85vw,1100px)),#000 60%);
+ }
+}
