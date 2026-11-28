@@ -303,3 +303,14 @@ addLabels(`
 Название (необязательно)|Title (optional)|Başlıq (istəyə bağlı)
 За что вы благодарны Богу?|What do you thank God for?|Allaha nəyə görə şükür edirsiniz?
 `);
+addLabels(`
+Сортировка|Sort|Sıralama
+Сначала старые|Oldest first|Əvvəlcə köhnələr
+Вручную|Manual|Əllə
+`);
+addLabels(`
+Удалить обращение|Delete request|Müraciəti sil
+Удалить обращение и все ответы? Переписка исчезнет у обеих сторон.|Delete this request and all replies? The conversation will disappear for both sides.|Müraciət və bütün cavablar silinsin? Yazışma hər iki tərəf üçün silinəcək.
+Для удаления обращений нужно обновить базу Supabase.|Update the Supabase database to delete requests.|Müraciətləri silmək üçün Supabase bazasını yeniləyin.
+Не удалось удалить обращение.|Could not delete the request.|Müraciəti silmək mümkün olmadı.
+`);
