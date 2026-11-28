@@ -27,7 +27,7 @@ async function token(){
 }
 function accept(s){storeSession({...s,expires_at:Date.now()/1000+s.expires_in});loadAccount()}
 function loadAccount(){try{data=JSON.parse(localStorage.getItem(accountKey()))||fresh()}catch{data=fresh()}go('profile');scheduleSync();if(session&&navigator.onLine)readProfile().catch(e=>syncStatus('Профиль: '+e.message))}
-function fresh(){return {items:[],cats:['Мой духовный рост','Прославление Бога','Семья','Близкие и друзья','Здоровье','Учёба и работа','Церковь','Миссионерское служение','Другие нужды'],dark:false,fontSize:16}}
+function fresh(){return {items:[],cats:['Мой духовный рост','Прославление Бога','Семья','Близкие и друзья','Здоровье','Учёба и работа','Церковь','Миссионерское служение','Другие нужды'],dark:false,lightPalette:'mint',darkPalette:'forest',fontSize:16}}
 async function action(fn){if(busy)return;busy=true;try{await fn()}catch(e){alert('Не удалось выполнить действие: '+e.message)}finally{busy=false}}
 function redirect(){return location.origin+location.pathname}
 let profileEditing=false;
