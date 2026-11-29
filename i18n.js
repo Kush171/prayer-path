@@ -314,3 +314,9 @@ addLabels(`
 Для удаления обращений нужно обновить базу Supabase.|Update the Supabase database to delete requests.|Müraciətləri silmək üçün Supabase bazasını yeniləyin.
 Не удалось удалить обращение.|Could not delete the request.|Müraciəti silmək mümkün olmadı.
 `);
+addLabels(`
+Обращение и ответы будут удалены у обеих сторон.|The request and replies will be deleted for both sides.|Müraciət və cavablar hər iki tərəf üçün silinəcək.
+Синхронизация|Sync|Sinxronizasiya
+Синхронизировать в облако?|Sync to the cloud?|Buludla sinxronlaşdırılsın?
+Синхронизировать|Sync|Sinxronlaşdır
+`);
