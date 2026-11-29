@@ -320,3 +320,9 @@ addLabels(`
 Синхронизировать в облако?|Sync to the cloud?|Buludla sinxronlaşdırılsın?
 Синхронизировать|Sync|Sinxronlaşdır
 `);
+addLabels(`
+Нет связи с сервером. Проверьте интернет и попробуйте снова.|Could not reach the server. Check your connection and try again.|Serverlə əlaqə yoxdur. İnternet bağlantısını yoxlayıb yenidən cəhd edin.
+Неверная почта или пароль. Попробуйте снова.|Incorrect email or password. Try again.|E-poçt ünvanı və ya şifrə yanlışdır. Yenidən cəhd edin.
+Не удалось выполнить действие. Попробуйте снова.|Could not complete the action. Try again.|Əməliyyatı tamamlamaq mümkün olmadı. Yenidən cəhd edin.
+Не удалось сохранить данные на устройстве.|Could not save data on this device.|Məlumatları bu cihazda saxlamaq mümkün olmadı.
+`);
