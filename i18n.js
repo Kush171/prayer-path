@@ -326,3 +326,18 @@ addLabels(`
 Не удалось выполнить действие. Попробуйте снова.|Could not complete the action. Try again.|Əməliyyatı tamamlamaq mümkün olmadı. Yenidən cəhd edin.
 Не удалось сохранить данные на устройстве.|Could not save data on this device.|Məlumatları bu cihazda saxlamaq mümkün olmadı.
 `);
+addLabels(`
+Входящие уведомления|Notifications inbox|Bildirişlər
+Войдите, чтобы увидеть уведомления.|Sign in to view notifications.|Bildirişləri görmək üçün daxil olun.
+Новая заявка в друзья|New friend request|Yeni dostluq sorğusu
+Вашу заявку в друзья приняли|Your friend request was accepted|Dostluq sorğunuz qəbul edildi
+Друг поделился молитвой|A friend shared a prayer|Dostunuz dua paylaşdı
+Прочитать все|Mark all as read|Hamısını oxunmuş et
+Пока нет уведомлений.|No notifications yet.|Hələ bildiriş yoxdur.
+Не удалось загрузить уведомления.|Could not load notifications.|Bildirişləri yükləmək mümkün olmadı.
+Пользователи приложения|App users|Tətbiq istifadəçiləri
+Почта не подтверждена|Email not verified|E-poçt təsdiqlənməyib
+Показать ещё|Show more|Daha çox göstər
+Пока нет аккаунтов.|No accounts yet.|Hələ hesab yoxdur.
+Список пользователей недоступен.|The user directory is unavailable.|İstifadəçi siyahısı əlçatan deyil.
+`);
