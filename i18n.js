@@ -341,3 +341,20 @@ addLabels(`
 Пока нет аккаунтов.|No accounts yet.|Hələ hesab yoxdur.
 Список пользователей недоступен.|The user directory is unavailable.|İstifadəçi siyahısı əlçatan deyil.
 `);
+addLabels(`
+Открыть другу|Share with a friend|Dosta aç
+Открыть молитву друзьям|Share this prayer with friends|Duanı dostlara aç
+`);
+addLabels(`
+Включить уведомления?|Enable notifications?|Bildirişlər aktiv edilsin?
+Узнавайте о заявках в друзья и открытых вам молитвах, даже когда приложение закрыто.|Get updates about friend requests and shared prayers even when the app is closed.|Tətbiq bağlı olsa belə dostluq sorğuları və paylaşılan dualar barədə xəbər alın.
+Узнавайте о заявках в друзья и открытых вам молитвах, пока сайт открыт.|Get updates about friend requests and shared prayers while the site is open.|Sayt açıq olduqda dostluq sorğuları və paylaşılan dualar barədə xəbər alın.
+Не сейчас|Not now|İndi yox
+Включить|Enable|Aktiv et
+Включить уведомления браузера|Enable browser notifications|Brauzer bildirişlərini aktiv et
+Отключить уведомления браузера|Disable browser notifications|Brauzer bildirişlərini söndür
+Разрешите уведомления в настройках браузера.|Allow notifications in your browser settings.|Brauzer ayarlarında bildirişlərə icazə verin.
+Не удалось включить уведомления браузера.|Could not enable browser notifications.|Brauzer bildirişlərini aktiv etmək mümkün olmadı.
+Вам отправили заявку в друзья|You received a friend request|Sizə dostluq sorğusu göndərildi
+Друг открыл вам доступ к молитве|A friend shared a prayer with you|Dostunuz sizinlə dua paylaşdı
+`);
