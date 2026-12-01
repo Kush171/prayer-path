@@ -29,14 +29,30 @@ function accept(s){storeSession({...s,expires_at:Date.now()/1000+s.expires_in});
 function loadAccount(){try{data=JSON.parse(localStorage.getItem(accountKey()))||fresh()}catch{data=fresh()}go('profile');scheduleSync();showPushInvitation();if(session&&navigator.onLine)readProfile().catch(e=>syncStatus('Профиль: '+e.message))}
 function fresh(){return {items:[],cats:['Мой духовный рост','Прославление Бога','Семья','Близкие и друзья','Здоровье','Учёба и работа','Церковь','Миссионерское служение','Другие нужды'],dark:true,lightPalette:'mint',darkPalette:'forest',fontSize:16}}
 async function action(fn,inline){if(busy)return;if(inline)inline.textContent='';busy=true;try{await fn()}catch(e){const message=appErrorMessage(e);if(inline?.isConnected)inline.textContent=message;else appNotice(message,true)}finally{busy=false}}
-function redirect(){return typeof window.PrayerPathAndroid?.openGoogleOAuth==='function'?'prayerpath://auth':location.origin+location.pathname}
+function redirect(){return window.PrayerPathAndroid?'prayerpath://auth':location.origin+location.pathname}
 let profileEditing=false;
 async function googleLogin(){
  if(!navigator.onLine)throw Error('Для входа через Google требуется интернет');
+ if(window.PrayerPathAndroid){
+  if(!window.PrayerPathAndroid.signInGoogle)throw Error('Обновите приложение для входа через Google.');
+  const hex=bytes=>Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');
+  const nonce=hex(crypto.getRandomValues(new Uint8Array(32)));
+  const hash=hex(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(nonce))));
+  const result=await new Promise((resolve,reject)=>{
+   const finish=(status,idToken)=>{clearTimeout(timer);delete window.ppNativeGoogleResult;resolve({status,idToken})};
+   const timer=setTimeout(()=>finish('unavailable',''),180000);
+   window.ppNativeGoogleResult=finish;
+   try{window.PrayerPathAndroid.signInGoogle(hash)}catch(e){clearTimeout(timer);delete window.ppNativeGoogleResult;reject(e)}
+  });
+  if(result.status==='cancelled')return;
+  if(result.status==='configuration')throw Error('Вход через Google не настроен в этой сборке.');
+  if(result.status!=='ok'||!result.idToken)throw Error('Не удалось открыть вход через Google. Проверьте сервисы Google Play и настройки сборки.');
+  accept(await request('/auth/v1/token?grant_type=id_token','POST',{provider:'google',id_token:result.idToken,nonce}));
+  return;
+ }
  let config=await request('/auth/v1/settings');
  if(!config.external?.google)throw Error('Вход через Google пока не настроен в Supabase. Нужно включить провайдера Google и добавить OAuth Client ID и Secret.');
  let url=API+'/auth/v1/authorize?provider=google&redirect_to='+encodeURIComponent(redirect());
- if(window.PrayerPathAndroid?.openGoogleOAuth){window.PrayerPathAndroid.openGoogleOAuth();return}
  location.href=url;
 }
 function cloudProfile(){

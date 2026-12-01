@@ -112,3 +112,6 @@ body.dark:not([data-art=plain])::before,body:not(.dark):not([data-art=plain])::b
  #view[data-screen=home] .welcome{min-height:0;padding-top:8px;padding-bottom:12px}
  #view[data-screen=home] .verse{margin-bottom:0}
 }
+
+/* Prayer request stays fixed in size; long text scrolls inside the field. */
+textarea#description{height:6rem;min-height:6rem;max-height:6rem;resize:none;overflow-y:auto;box-sizing:border-box}
