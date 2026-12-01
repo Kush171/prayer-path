@@ -370,3 +370,8 @@ addLabels(`
 Готово|Done|Hazırdır
 Знакомство с приложением|App tour|Tətbiqlə tanışlıq
 `);
+addLabels(`
+✓ Я помолился|✓ I prayed|✓ Dua etdim
+За эту нужду помолились|Prayed for this request|Bu xahiş üçün dua edənlər
+Не удалось сохранить отметку о молитве.|Could not save the prayer check-in.|Dua qeydi yadda saxlanılmadı.
+`);
