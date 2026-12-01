@@ -96,5 +96,26 @@ async function finishStartup(){
  const art=document.body.dataset.art;
  const files=art==='canopy'?[chosenDarkPalette()==='forest'?'warm-depth.jpg':'forest-canopy.jpg']:art==='twilight'?['warm-depth.jpg']:art==='garden'?['morning-garden.jpg']:art==='branches'?['branches.svg']:art==='hills'?['landscape.svg']:[];
  await Promise.race([Promise.allSettled(files.map(src=>{const img=new Image();img.src=src;return img.decode()})),new Promise(resolve=>setTimeout(resolve,850))]);
- requestAnimationFrame(()=>{requestAnimationFrame(()=>cover.remove())});
+ requestAnimationFrame(()=>{requestAnimationFrame(()=>{cover.remove();window.PrayerPathAndroid?.startupReady?.();startFirstTour()})});
 }
+
+const tourSteps=[
+ ['home','Добро пожаловать!','Начнём с главной. Здесь собраны быстрые переходы к молитвам и личному дневнику.'],
+ ['all','Мои молитвы','Здесь можно записать нужду. Нажмите на название записи, чтобы прочитать её, или на галочку, чтобы отметить молитву на сегодня.'],
+ ['gratitude','Дневник благодарностей','Записывайте, за что вы благодарны Богу. Эти записи видны только вам.'],
+ ['mode','Время молитвы','Следуйте шагам молитвы и открывайте библейские отрывки прямо здесь.'],
+ ['friends','Друзья','После входа можно найти друга и открыть ему только те молитвы, которыми вы хотите поделиться.'],
+ ['inbox','Входящие уведомления','Колокольчик хранит заявки в друзья и сообщения об открытых вам молитвах. Напоминания о молитве находятся в настройках.']
+];
+let tourIndex=-1;
+function startTour(){if(tourIndex>=0)return;$('pushInvite')?.remove();tourIndex=0;paintTour()}
+function startFirstTour(){if(!localStorage.getItem('pp-tour-seen'))startTour();else showPushInvitation()}
+function endTour(){tourIndex=-1;localStorage.setItem('pp-tour-seen','1');$('appTour')?.remove();go('home');showPushInvitation()}
+function paintTour(){
+ const [screen,title,text]=tourSteps[tourIndex];go(screen);
+ let box=$('appTour');if(!box){box=document.createElement('aside');box.id='appTour';box.setAttribute('aria-labelledby','tourTitle');document.body.append(box)}
+ box.innerHTML=`<small>${tourIndex+1} / ${tourSteps.length}</small><h2 id="tourTitle" tabindex="-1">${title}</h2><p>${text}</p><div class="tour-actions"><button type="button" class="secondary" data-tour="exit">Пропустить</button>${tourIndex?'<button type="button" class="secondary" data-tour="back">Назад</button>':''}<button type="button" data-tour="next">${tourIndex===tourSteps.length-1?'Готово':'Далее'}</button></div>`;
+ box.onclick=e=>{const action=e.target.closest('[data-tour]')?.dataset.tour;if(!action)return;if(action==='exit'||(action==='next'&&tourIndex===tourSteps.length-1)){endTour();return}tourIndex+=action==='back'?-1:1;paintTour()};
+ box.querySelector('h2').focus({preventScroll:true});
+}
+document.addEventListener('click',e=>{if(e.target.closest('#restartTour'))startTour()});

@@ -230,7 +230,7 @@ function canWebNotify(){return !window.PrayerPathAndroid&&window.isSecureContext
 function webNotifyEnabled(){return !!session&&canWebNotify()&&Notification.permission==='granted'&&localStorage.getItem(accountKey()+'-web-inbox')==='1'}
 function webNotificationSettings(){return session&&canWebNotify()?`<p><button type="button" class="secondary" id="webNotifyToggle">${webNotifyEnabled()?'Отключить уведомления браузера':'Включить уведомления браузера'}</button></p>`:''}
 function showPushInvitation(){
- if(!session||$('pushInvite'))return;
+ if(!session||$('pushInvite')||tourIndex>=0||!localStorage.getItem('pp-tour-seen'))return;
  const android=typeof window.PrayerPathAndroid?.enableInboxPush==='function';
  if(!android&&(!canWebNotify()||Notification.permission==='denied'))return;
  const key=accountKey();if(localStorage.getItem(key+'-notify-invite')||localStorage.getItem(key+'-push-enabled')||webNotifyEnabled())return;

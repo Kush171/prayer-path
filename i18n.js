@@ -358,3 +358,15 @@ addLabels(`
 Вам отправили заявку в друзья|You received a friend request|Sizə dostluq sorğusu göndərildi
 Друг открыл вам доступ к молитве|A friend shared a prayer with you|Dostunuz sizinlə dua paylaşdı
 `);
+addLabels(`
+Добро пожаловать!|Welcome!|Xoş gəlmisiniz!
+Начнём с главной. Здесь собраны быстрые переходы к молитвам и личному дневнику.|Start on the home screen for quick access to prayers and your private journal.|Ana səhifədən başlayın: dualara və şəxsi gündəliyə buradan keçə bilərsiniz.
+Здесь можно записать нужду. Нажмите на название записи, чтобы прочитать её, или на галочку, чтобы отметить молитву на сегодня.|Add a prayer request here. Tap its title to read it or the check mark to record that you prayed today.|Burada dua xahişi yaza bilərsiniz. Oxumaq üçün başlığa, bu gün dua etdiyinizi qeyd etmək üçün işarəyə toxunun.
+Записывайте, за что вы благодарны Богу. Эти записи видны только вам.|Write what you thank God for. Only you can see these entries.|Allaha nəyə görə şükür etdiyinizi yazın. Bu qeydləri yalnız siz görə bilərsiniz.
+Следуйте шагам молитвы и открывайте библейские отрывки прямо здесь.|Follow the prayer steps and read Bible passages here.|Dua addımlarını izləyin və Müqəddəs Kitab parçalarını burada oxuyun.
+После входа можно найти друга и открыть ему только те молитвы, которыми вы хотите поделиться.|After signing in, find a friend and share only the prayers you choose.|Daxil olduqdan sonra dost tapın və yalnız seçdiyiniz duaları paylaşın.
+Колокольчик хранит заявки в друзья и сообщения об открытых вам молитвах. Напоминания о молитве находятся в настройках.|The bell shows friend requests and shared prayers. Prayer reminders are in Settings.|Zəng dostluq sorğularını və paylaşılan duaları göstərir. Dua xatırlatmaları ayarlardadır.
+Пропустить|Skip|Keç
+Готово|Done|Hazırdır
+Знакомство с приложением|App tour|Tətbiqlə tanışlıq
+`);
