@@ -101,3 +101,14 @@ body.dark:is([data-palette=midnight],[data-palette=graphite]) .home-grid .answer
 body.dark:not([data-art=plain])::before,body:not(.dark):not([data-art=plain])::before{--pp-art-fade:linear-gradient(to bottom,#000 57%,transparent 100%);mask-image:var(--pp-art-fade);-webkit-mask-image:var(--pp-art-fade)}
 @media(min-width:900px){body.dark[data-palette=forest][data-art=canopy]::before,body:not(.dark)[data-art=garden]::before,body.dark[data-art=twilight]::before{mask-image:var(--pp-art-fade),linear-gradient(to right,transparent,#000 55%);mask-composite:intersect}}
 #startupCover img,#startupCover strong{display:none}
+
+/* Desktop home: keep the next action directly under the introductory quote. */
+@media(min-width:900px){
+ #view[data-screen=home]{grid-template-areas:'intro destinations' 'friends destinations';grid-template-rows:auto 1fr;column-gap:clamp(18px,2.6vw,40px);row-gap:16px;align-items:start;padding-top:26px}
+ #view[data-screen=home] .home-intro{grid-area:intro;min-width:0}
+ #view[data-screen=home] .home-destinations{grid-area:destinations;min-width:0}
+ #view[data-screen=home] .friends-home{grid-area:friends;margin:0;min-width:0}
+ #view[data-screen=home] .friends-home button{width:100%;margin:0;text-align:left}
+ #view[data-screen=home] .welcome{min-height:0;padding-top:8px;padding-bottom:12px}
+ #view[data-screen=home] .verse{margin-bottom:0}
+}
