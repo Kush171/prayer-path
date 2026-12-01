@@ -89,3 +89,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-art-mode][
 
 function appErrorMessage(error){const text=String(error?.message||'');if(/failed to fetch|networkerror|load failed|network request failed/i.test(text))return 'Нет связи с сервером. Проверьте интернет и попробуйте снова.';if(/^Неверная почта или пароль/.test(text))return 'Неверная почта или пароль. Попробуйте снова.';return text&&!/https?:\/\/|<[^>]*>/.test(text)&&text.length<=220?text:'Не удалось выполнить действие. Попробуйте снова.'}
 function appNotice(message,error=false){let box=document.getElementById('appNotice');if(!box){box=document.createElement('aside');box.id='appNotice';document.body.append(box)}clearTimeout(box.noticeTimer);box.classList.toggle('notice-error',error);const text=document.createElement('span');text.setAttribute('role',error?'alert':'status');text.textContent=message;const close=document.createElement('button');close.type='button';close.textContent='×';close.setAttribute('aria-label','Закрыть');close.onclick=()=>box.remove();box.replaceChildren(text,close);if(!error)box.noticeTimer=setTimeout(()=>box.remove(),5000)}
+
+async function finishStartup(){
+ const cover=$('startupCover');if(!cover)return;
+ // Wait only for local visual assets, never for account or network requests.
+ const art=document.body.dataset.art;
+ const files=art==='canopy'?[chosenDarkPalette()==='forest'?'warm-depth.jpg':'forest-canopy.jpg']:art==='twilight'?['warm-depth.jpg']:art==='garden'?['morning-garden.jpg']:art==='branches'?['branches.svg']:art==='hills'?['landscape.svg']:[];
+ await Promise.race([Promise.allSettled(files.map(src=>{const img=new Image();img.src=src;return img.decode()})),new Promise(resolve=>setTimeout(resolve,850))]);
+ requestAnimationFrame(()=>{requestAnimationFrame(()=>cover.remove())});
+}
