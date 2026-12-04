@@ -115,3 +115,4 @@ body.dark:not([data-art=plain])::before,body:not(.dark):not([data-art=plain])::b
 
 /* Prayer request stays fixed in size; long text scrolls inside the field. */
 textarea#description{height:6rem;min-height:6rem;max-height:6rem;resize:none;overflow-y:auto;box-sizing:border-box}
+.friend-prayer-fold{padding:0;margin:0;border:0}.friend-prayer-fold>summary{display:grid;gap:4px;position:relative;padding-inline-end:28px;cursor:pointer;list-style:none;overflow-wrap:anywhere}.friend-prayer-fold>summary::-webkit-details-marker{display:none}.friend-prayer-fold>summary::after{content:'›';position:absolute;inset-inline-end:5px;top:50%;translate:0 -50%;font-size:1.3em}.friend-prayer-fold[open]>summary::after{rotate:90deg}.friend-prayer-meta{font-size:.82em;color:var(--muted)}.friend-prayer-body{padding-top:12px}

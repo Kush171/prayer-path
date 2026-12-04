@@ -375,3 +375,7 @@ addLabels(`
 За эту нужду помолились|Prayed for this request|Bu xahiş üçün dua edənlər
 Не удалось сохранить отметку о молитве.|Could not save the prayer check-in.|Dua qeydi yadda saxlanılmadı.
 `);
+addLabels(`
+Показаны сохранённые молитвы. Для обновления и отметок нужен интернет.|Showing saved prayers. Connect to update or check in.|Saxlanılmış dualar göstərilir. Yeniləmək və qeyd etmək üçün internet lazımdır.
+Не удалось загрузить молитвы друзей. Подключитесь к интернету, чтобы загрузить их.|Could not load friends’ prayers. Connect to the internet to load them.|Dostların duaları yüklənmədi. Yükləmək üçün internetə qoşulun.
+`);
