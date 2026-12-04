@@ -26,7 +26,6 @@ const prayerDaysPlan=[
   ['Благодарение','Поблагодарите Бога за человека, который поддержал вас.','Филиппийцам 1:3','Благодарю Бога моего при всяком воспоминании о вас.']
  ]
 ];
-function dailyPlan(date=new Date()){const serial=Math.floor(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())/86400000);return prayerDaysPlan[((serial%prayerDaysPlan.length)+prayerDaysPlan.length)%prayerDaysPlan.length]}
 // Editorial renderings of the bundled excerpts, not a separately licensed Bible edition.
 const dailyVerseLanguages={en:[
  ['Create a clean heart in me, O God, and renew a steadfast spirit within me.','Bless the Lord, my soul; let all that is within me bless his holy name.','If we confess our sins, he is faithful and just to forgive us and cleanse us from all unrighteousness.','If any of you lacks wisdom, ask God, who gives generously to all without reproach, and it will be given.','First of all, I urge that petitions, prayers, intercessions and thanksgivings be made for everyone.','Do not be anxious about anything. In everything, by prayer and petition with thanksgiving, make your requests known to God.','Give thanks in all circumstances, for this is God’s will for you in Christ Jesus.'],
@@ -38,3 +37,59 @@ const dailyVerseLanguages={en:[
  ['Gözlərimi aç ki, qanunundakı möcüzələri görüm.','Göylər Allahın əzəmətini bəyan edir, səma Onun əllərinin işini bildirir.','Ey Allah, məni yoxla və ürəyimi tanı. Məni sına və düşüncələrimi bil.','Sizə sülh qoyub gedirəm, Öz sülhümü sizə verirəm. Mən dünyanın verdiyi kimi vermirəm. Qəlbiniz narahat olmasın və qorxmasın.','Etdiyiniz kimi, bir-birinizi ruhlandırın və möhkəmləndirin.','Gündəlik çörəyimizi bu gün bizə ver.','Hər dəfə sizi xatırlayanda Allahıma şükür edirəm.']
 ]};
 function localizedBible(verse){const lang=uiLanguage(),plan=prayerDaysPlan.findIndex(p=>p.some(row=>row[3]===verse)),step=prayerDaysPlan[plan]?.findIndex(row=>row[3]===verse);return dailyVerseLanguages[lang]?.[plan]?.[step]||verse}
+
+// Each additional plan has a dedicated intercession theme and a different blend of readings.
+const intercessionThemes=`
+Семьи|Families|Ailələr
+Дети|Children|Uşaqlar
+Подростки|Teenagers|Yeniyetmələr
+Пожилые люди|Older people|Yaşlı insanlar
+Люди в одиночестве|People who are lonely|Tənha insanlar
+Люди в болезни|People who are ill|Xəstə insanlar
+Те, кто ухаживает за больными|People caring for the sick|Xəstələrə qulluq edənlər
+Люди в утрате|People who are grieving|Yas içində olanlar
+Соседи|Neighbors|Qonşular
+Коллеги|Coworkers|İş yoldaşları
+Учителя|Teachers|Müəllimlər
+Студенты|Students|Tələbələr
+Люди в поиске работы|People looking for work|İş axtaranlar
+Семьи в нужде|Families in need|Ehtiyac içində olan ailələr
+Медицинские работники|Healthcare workers|Tibb işçiləri
+Миссионеры|Missionaries|Missionerlər
+Пасторы|Pastors|Pastorlar
+Церковные волонтёры|Church volunteers|İcma könüllüləri
+Новые верующие|New believers|Yeni iman edənlər
+Люди, потерявшие надежду|People who have lost hope|Ümidini itirənlər
+Беженцы|Refugees|Qaçqınlar
+Люди в плену зависимости|People struggling with addiction|Asılılıqla mübarizə aparanlar
+Люди, с которыми трудно общаться|People we find hard to talk to|Ünsiyyət qurmaqda çətinlik çəkdiyimiz insanlar
+Те, с кем нужно примириться|People we need to reconcile with|Barışmalı olduğumuz insanlar
+Приёмные семьи|Foster families|Himayədar ailələr
+Люди, работающие вдали от дома|People working far from home|Evdən uzaqda işləyənlər
+Жители мест, где идёт война|People living through war|Müharibə bölgələrində yaşayanlar
+Те, кто принимает решения для общества|People making decisions for their communities|Cəmiyyət üçün qərar verənlər
+`.trim();
+addLabels(intercessionThemes);
+addLabels('Назовите Богу конкретного человека или семью и помолитесь об их нуждах.|Think of a specific person or family and bring their needs to God.|Konkret bir insanı və ya ailəni düşünün və onların ehtiyacları üçün Allaha dua edin.');
+const dailyPlans=[...prayerDaysPlan,...intercessionThemes.split('\n').map((line,i)=>{
+ const plan=Array.from({length:7},(_,step)=>prayerDaysPlan[(Math.floor((i+1)/3**(step%3))+step)%3][step]);
+ plan[4]=[line.split('|')[0],'Назовите Богу конкретного человека или семью и помолитесь об их нуждах.',...plan[4].slice(2)];
+ return plan;
+})];
+function shuffledPrayerCycle(cycle){
+ let seed=(cycle^0x9e3779b9)>>>0;
+ const order=dailyPlans.map((_,i)=>i);
+ for(let i=order.length-1;i>0;i--){
+  seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+  const j=Math.floor(seed/4294967296*(i+1));
+  [order[i],order[j]]=[order[j],order[i]];
+ }
+ return order;
+}
+function dailyPlan(date=new Date()){
+ const day=Math.floor(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())/86400000);
+ const n=dailyPlans.length,cycle=Math.floor(day/n),slot=day-cycle*n;
+ const order=shuffledPrayerCycle(cycle);
+ if(slot<2&&order[0]===shuffledPrayerCycle(cycle-1)[n-1]) [order[0],order[1]]=[order[1],order[0]];
+ return dailyPlans[order[slot]];
+}
